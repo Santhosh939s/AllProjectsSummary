@@ -22,7 +22,7 @@
 | **10** | [**TypeFlow (Team Project)**](#10-typeflow-team-project) | Frontend Performance & SVG Analytics | [🌐 Live Platform](https://typeflow-six.vercel.app/) | [🔗 GitHub Repo](https://github.com/Santhosh939s/TypeFlow) |
 | **11** | [**Gesture Control Mouse**](#11-gesture-control-mouse) | Computer Vision & Touchless HCI | *(Local Hardware Video Stream)* | [🔗 GitHub Repo](https://github.com/Santhosh939s/GestureControlMouse) |
 | **12** | [**LoopingAgent (LightAgent V1)**](#12-loopingagent-lightagent-v1) | Robotic Process Automation (RPA) | *(Native Windows Subsystem)* | [🔗 GitHub Repo](https://github.com/Santhosh939s/LoopingAgent) |
-| **13** | [**Offensive AI & Automated API Pentesting**](#13-offensive-ai--automated-api-penetration-testing-ongoing) | Autonomous Offensive AI Research | *(Kaggle GPU Lab Enclave)* | [🔗 GitHub Repo](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting) |
+| **13** | [**Offensive AI & Autonomous API Penetration Testing**](#13-offensive-ai--autonomous-api-penetration-testing) | Autonomous Offensive AI & Dual-SLM | [🚀 Release v1.0.0](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting/releases/tag/v1.0.0) | [🔗 GitHub Repo](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting) |
 | **14** | [**Rapid Crisis Response System (CrisisLink)**](#14-rapid-crisis-response-system-crisislink) | Enterprise EOC & Geolocation Dispatch | [🌐 Live EOC Dashboard](https://rapid-crisis-response-two.vercel.app) | [🔗 GitHub Repo](https://github.com/Santhosh939s/Rapid-Crisis-Response.git) |
 | **15** | [**CipherLink E2EE Platform**](#15-cipherlink-end-to-end-encrypted-messaging-platform) | Zero-Knowledge Cryptography & Chat | [🌐 Live Secure Messaging](https://end-to-end-flame.vercel.app/) | [🔗 GitHub Repo](https://github.com/Santhosh939s/End-to-end) |
 
@@ -388,30 +388,38 @@ Knowledge workers waste countless hours on repetitive desktop tasks: copying row
 
 ---
 
-## 13. Offensive AI & Automated API Penetration Testing (Ongoing)
+## 13. Offensive AI & Autonomous API Penetration Testing
+* **Release Artifact:** [GitHub Release v1.0.0 (GGUF Models & Research Datasets)](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting/releases/tag/v1.0.0)
 * **GitHub Repository:** [https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting)
 * **Actual Folder Name on Disk:** `S:\UROP\offensive AI and autonomous APi penetration testing`
-* **Domain / Category:** Autonomous AI Security Research, LLM Fine-Tuning & Automated Penetration Testing
+* **Domain / Category:** Autonomous AI Security, Dual-Specialist Small Language Models (SLMs), Multi-Tenant REST DevSecOps & Evidence-Grounded Penetration Testing
 
 ### Why It Was Made (Problem Statement & Purpose)
-Modern enterprise microservices expose hundreds of RESTful API endpoints. Manual penetration testing and traditional signature-based DAST scanners fail to discover complex business logic flaws (such as Broken Object Level Authorization - BOLA, and Broken Function Level Authorization - BFLA). Conducted as an Undergraduate Research Opportunity Program (UROP) project, this framework trains an LLM to autonomously explore API schemas, understand access control semantics, synthesize targeted exploit payloads, and recommend remediation steps.
+Enterprise API security assessments suffer from three bottlenecks: cloud-hosted LLMs leak proprietary OpenAPI schemas and authentication tokens to third parties, multi-task fine-tuning on small models creates severe **representation interference** (classification accuracy dropped from 94.44% to 68.89% when combined with tool-calling), and generic AI scanners hallucinate exploitability (confusing raw SQL syntax errors or HTTP 404 routes with confirmed vulnerabilities). Conducted under the **Undergraduate Research Opportunities Programme (UROP)**, this system delivers an **offline, deterministic, ethically bounded autonomous API penetration testing platform** powered by quantized 1.5B-parameter specialists running locally on consumer hardware (Intel Core i3 / 8 GB RAM, zero discrete GPU required).
 
 ### Complete Tech Stack
-* **Machine Learning & Fine-Tuning:** Python 3.10+, PyTorch, Hugging Face Transformers, PEFT / LoRA (Low-Rank Adaptation), QLoRA.
-* **Dataset Infrastructure:** 40,000+ API security classification records (`classification_40000.csv`), 5,000 chain-of-thought reasoning traces (`reasoning_traces_5000.csv`).
-* **Vulnerability Framework:** OWASP API Security Top 10, MITRE ATT&CK Enterprise Matrix mapping.
-* **Compute & Evaluation:** Kaggle GPU clusters (T4/P100), automated checkpoint evaluations (`checkpoint-1250`, `checkpoint-4500`).
-* **Dashboard & Lab:** Streamlit / Python visualization suite, intentionally vulnerable REST target lab.
+* **Dual-Specialist AI Core:** Two decoupled `Qwen/Qwen2.5-1.5B-Instruct` LoRA specialists quantized to **4-bit Medium GGUF (`Q4_K_M`, 940.37 MB each)**:
+  * **Stage 2 Threat Classifier Specialist (`checkpoint-1875`):** Dedicated 8-class HTTP payload triage (Benign, SQLi, XSS, RCE, Directory Traversal, Log Forging, LOG4J/JNDI, Cookie Injection).
+  * **Stage 4 Autonomous Agent Specialist (`checkpoint-207`):** ReAct multi-turn planning, tool dispatch, parameter fuzzing, evidence analysis, and verdict synthesis.
+* **Offline Inference Runtime:** Native `llama-cli.exe` (`llama.cpp` b4161) orchestrated by Python `LocalCpuBrainClient` and a hardware-enforced `CentralInferenceScheduler` (`max_active = 1`).
+* **Controller & Tooling:** Python 3.10+, `httpx`, Pydantic v2, `cryptography`, 9 registered security tools (`httpx_request`, `graphql_probe`, `parameter_fuzzer`, `inventory_scanner`, `jwt_inspector`, `business_flow_probe`, `openapi_parser`, `zap_scanner`), and a 6-stage Endpoint Discovery pipeline (OpenAPI 3.x, GraphQL introspection, HTML crawler, static JS AST/chunk regex extractor, Playwright network interceptor, shadow route scanner).
+* **Enterprise API & Dashboard:** Flask Blueprints (`/api/v1/*` multi-tenant REST API), Bootstrap 5 Web Console (`:8088`), `LocalLab` vulnerable REST + GraphQL target (`:5050`).
+* **Persistence & Datasets:** SQLite (`offensive_ai_evidence.db`) with SHA-256 verification rules; 13 standardized RFC 4180 CSV datasets totaling **115,464 records** (including 944 curated microservice observations and 515 zero-collision quarantined holdout samples).
 
 ### How It Operates (Architecture & Request Flow)
-1. **Schema & Endpoint Ingestion:** Ingests OpenAPI/Swagger specifications, extracting path parameters, headers, and authentication requirements.
-2. **Contextual Vulnerability Analysis:** The fine-tuned LoRA model evaluates authorization boundaries and predicts vulnerability vectors (e.g., IDOR on `/api/v1/user/{id}/billing`).
-3. **Dynamic Exploit Generation:** Formulates nuanced HTTP payloads designed to test privilege escalation, SQL/NoSQL injection, and SSRF.
-4. **Verification & Audit Reporting:** Executes payloads against target staging environments, parses responses for state anomalies, and outputs executive CVSS forensic reports.
+1. **Endpoint Discovery & Intake:** The 6-stage discovery pipeline aggregates endpoints across OpenAPI specs, JS bundle chunks, GraphQL schemas, and live traffic, while `is_meaningful_http_request()` rejects malformed inputs cleanly as `INVALID_INPUT`.
+2. **Dual-Specialist Sequential Routing:**
+   * **Stage 2** classifies candidate HTTP traffic with **94.44% Accuracy (0.9427 Macro F1)** on the untouched 180-trace benchmark and **99.65% Accuracy (0.9924 Macro F1)** on the 2,000-sample RebuiltV4 validation split.
+   * **Stage 4** orchestrates multi-turn ReAct probing with **100% JSON schema compliance (204/204)** while preventing banned regression checkpoints (`Stage 3 Checkpoint-125`).
+3. **Deterministic Policy & Scope Guardrails:** Before every probe, `PolicyEngine` and `ScopeValidator` enforce localhost/whitelist bounding, block metadata IPs (`169.254.169.254`), reject destructive SQL (`DROP`, `TRUNCATE`), and cap turns/requests per session.
+4. **Evidence-Grounded Verification (`EvidenceStore`):** Separates **CWE-209** (SQL error leakage) from verified **CWE-89** (boolean SQLi alteration), flags `alg:none` **CWE-347** token issuance without falsely claiming downstream bypass unless gated, and downgrades HTTP 404 routes to `NOT_DEMONSTRATED`. The Coverage & Scope Verdict Engine outputs deterministic verdicts (`FINDINGS_DETECTED`, `CLEAN_WITHIN_TESTED_SCOPE`, `INSUFFICIENT_COVERAGE`).
+5. **Multi-Tenant REST API v1 & Queue Scheduler:** External CI/CD clients authenticate via salted SHA-256 API keys (`oai_live_...`), pass `ClientQuotaService` token-bucket rate limiting and strict tenant isolation (returning HTTP 404 on cross-tenant IDOR attempts), and queue jobs into `JobQueueDispatcher`.
 
 ### Key Features & Engineering Highlights
-* **Specialized Chain-of-Thought Reasoning:** Trained on 5,000 expert security reasoning traces to eliminate generic hallucinated vulnerabilities.
-* **Low-Rank Adaptation (LoRA):** Enables high-efficiency inference and parameter-efficient fine-tuning on modern GPU hardware.
+* **100% LocalLab Precision & Recall:** Confirmed 8/8 genuine REST and GraphQL vulnerabilities (BOLA/IDOR, Mass Assignment, SQLi, `alg:none` JWT, GraphQL Introspection) with 0 false positives on benign/404 routes (`F1 = 1.0000`).
+* **8 GB RAM Consumer Hardware Footprint:** Sequential CPU inference keeps peak working set at **1,985.92 MB (1.94 GB)** with zero discrete GPU dependency.
+* **High-Concurrency & Tenant Isolation Verified:** Under a 50-concurrent-client load test across 10 tenants, achieved **637–860 RPS**, **0 HTTP 500 errors**, deterministic `429`/`503` backpressure, and **27/27 (100%) cross-tenant BOLA/IDOR probes blocked**.
+* **563/563 Automated Regression Tests Passing:** Full 56-module `pytest` verification suite covering brain serialization, policy guardrails, evidence hashing, endpoint discovery, multi-tenant quotas, and DB isolation.
 
 ---
 

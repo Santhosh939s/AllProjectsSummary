@@ -8,7 +8,7 @@
 
 ---
 
-## 📑 Master Navigation Index (25 Projects)
+## 📑 Master Navigation Index (26 Projects)
 
 | # | Actual Folder Name on Disk | Project Name | Domain / Category | GitHub Repository |
 | :-: | :--- | :--- | :--- | :--- |
@@ -37,6 +37,7 @@
 | **23** | [`cyber`](#23-cyber-triage-agent) | **Security Engineering Triage Agent** | Autonomous Vulnerability Remediation | [🔗 Workstation / Security Triage](https://github.com/Santhosh939s/AllProjectsSummary) |
 | **24** | [`web data store`](#24-webdatastore) | **WebDataStore** | Zero-Database Cross-Device Sync | [🔗 Santhosh939s/WebDataStore](https://github.com/Santhosh939s/WebDataStore) |
 | **25** | [`S:\google`](#25-rapid-crisis-response-system-crisislink) | **CrisisLink (Rapid Crisis Response)** | Emergency Ops & Multi-Tenant Dispatch | [🔗 Santhosh939s/Rapid-Crisis-Response](https://github.com/Santhosh939s/Rapid-Crisis-Response.git) |
+| **26** | [`S:\UROP\offensive AI and autonomous APi penetration testing`](#26-offensive-ai--autonomous-api-penetration-testing-urop) | **Offensive AI & Autonomous API Pentesting** | Dual-SLM Security & DevSecOps Platform | [🔗 Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting) |
 
 ---
 
@@ -924,10 +925,47 @@ In large-scale facilities and hospitality venues (resorts, hotels, enterprise ca
 
 ---
 
+## 26. Offensive AI & Autonomous API Penetration Testing (UROP)
+* **Actual Folder Name on Disk:** `S:\UROP\offensive AI and autonomous APi penetration testing`
+* **Official Project Name:** Offensive AI and Autonomous API Penetration Testing
+* **GitHub Repository:** [https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting)
+* **Release Artifact:** [v1.0.0 Release (GGUF Models & Datasets)](https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting/releases/tag/v1.0.0)
+* **Domain / Category:** Autonomous AI Security, Dual-Specialist Small Language Models (SLMs), Multi-Tenant REST API & Evidence-Grounded Penetration Testing
+
+### Why It Was Made (Problem Statement & Purpose)
+Enterprise API penetration testing faces major barriers when using third-party cloud LLMs: proprietary OpenAPI schemas and authentication tokens cannot safely leave private networks, single-model fine-tuning on small 1.5B language models causes severe **representation interference** (classification accuracy dropped from 94.44% to 68.89% when mixed with ReAct tool calling), and generic AI scanners frequently overclaim findings (confusing HTTP 404 routes or SQL syntax errors with proven exploits). Built under the **Undergraduate Research Opportunities Programme (UROP)**, this platform provides a fully **offline, deterministic, policy-bounded autonomous API penetration testing system** running quantized 1.5B-parameter specialist models locally on consumer CPU hardware (Intel Core i3 / 8 GB RAM, zero discrete GPU required).
+
+### Complete Tech Stack
+* **Dual-Specialist Model Architecture:** Two decoupled `Qwen/Qwen2.5-1.5B-Instruct` LoRA specialists quantized to **4-bit Medium GGUF (`Q4_K_M`, 940.37 MB each)**:
+  * **Stage 2 Threat Classifier (`checkpoint-1875`):** Dedicated single-turn 8-class HTTP classification across Benign, SQLi, XSS, RCE, Directory Traversal, Log Forging, LOG4J/JNDI, and Cookie Injection.
+  * **Stage 4 Autonomous Agent (`checkpoint-207`):** Multi-turn ReAct test planning, structured JSON tool calling, parameter fuzzing, evidence analysis, and final security verdict synthesis.
+* **Local Offline Runtime:** Native `llama-cli.exe` (`llama.cpp` b4161) driven via `LocalCpuBrainClient` and serialized by `CentralInferenceScheduler` (`max_active = 1`) to eliminate memory thrashing on 8 GB RAM hosts.
+* **Autonomous Controller & 9-Tool Registry:** Python 3.10+, `httpx`, Pydantic v2, `cryptography`, registered tools (`httpx_request`, `http_request`, `graphql_probe`, `parameter_fuzzer`, `inventory_scanner`, `jwt_inspector`, `business_flow_probe`, `openapi_parser`, `zap_scanner`).
+* **6-Stage Endpoint Discovery Pipeline:** OpenAPI/Swagger 3.x parser, GraphQL schema introspection probe, bounded same-origin HTML crawler, static JavaScript AST/chunk regex extractor (for Webpack/Next.js bundles), Playwright dynamic XHR/Fetch interceptor, and shadow/deprecated route scanner.
+* **Multi-Tenant REST API v1 & Dashboard:** Flask Blueprints (`/api/v1/assessments/*`, `/api/v1/system/status`, `/api/v1/admin/keys`), Bootstrap 5 Web Console (`http://127.0.0.1:8088`), `LocalLab` vulnerable REST + GraphQL sandbox (`http://127.0.0.1:5050`).
+* **Evidence Store & Curated Corpora:** SQLite (`offensive_ai_evidence.db`) enforcing strict CWE verification logic; **13 RFC 4180 standardized CSV datasets totaling 115,464 records** (including 944 genuine microservice observations and a zero-collision 515-record quarantined holdout `independent_unseen_515.csv`).
+
+### How It Operates (Architecture & Request Flow)
+1. **Candidate Validation & Discovery:** `is_meaningful_http_request()` filters malformed inputs (`INVALID_INPUT`), while the 6-stage discovery pipeline catalogs REST, GraphQL, shadow, and JS-embedded API endpoints.
+2. **Dual-Specialist Inference Pipeline:**
+   * **Stage 2** performs rapid single-turn triage (**94.44% Accuracy / 0.9427 Macro F1** on the untouched 180-trace benchmark; **99.65% Accuracy / 0.9924 Macro F1** on the 2,000-sample RebuiltV4 evaluation).
+   * **Stage 4** executes multi-turn ReAct loops with **100.0% JSON schema compliance (204/204)** while enforcing runtime bans on rejected checkpoints (`Stage 3 Checkpoint-125`).
+3. **Policy & Scope Guardrails:** `PolicyEngine` and `ScopeValidator` restrict active probing strictly to `127.0.0.1`/whitelisted scopes, block cloud metadata SSRF targets (`169.254.169.254`), reject destructive SQL (`DROP`, `TRUNCATE`), and cap session turns/requests.
+4. **Evidence-First Verification & Coverage Verdict Engine:** Distinguishes **CWE-209** (SQL error disclosure) from confirmed **CWE-89** (boolean logic alteration), confirms unsigned `alg:none` JWT issuance (**CWE-347**) without falsely claiming downstream bypass if unvalidated, and classifies HTTP 404 routes as `NOT_DEMONSTRATED`. Computes endpoint/method/parameter coverage ratios to assign rigorous audit verdicts (`FINDINGS_DETECTED`, `CLEAN_WITHIN_TESTED_SCOPE`, `INSUFFICIENT_COVERAGE`, `INCONCLUSIVE`).
+5. **Multi-Tenant Asynchronous Job Platform (`/api/v1/*`):** Authenticates tenants with salted SHA-256 `oai_live_...` keys, applies token-bucket quotas (`ClientQuotaService`), isolates tenant assessments (returning HTTP 404 on cross-tenant probes), and dispatches jobs asynchronously via `JobQueueDispatcher`.
+
+### Key Features & Engineering Highlights
+* **100% Live LocalLab Accuracy:** Detected all 8 genuine REST & GraphQL vulnerabilities (BOLA/IDOR, Mass Assignment, SQLi, `alg:none` JWT, GraphQL Introspection) with 0 false positives across 13 controlled test cases (**100% Precision, 100% Recall**).
+* **Strict 8 GB RAM CPU Budget:** Peak working set held at **1,985.92 MB (1.94 GB)** under the 2,048 MB allocation ceiling using quantized GGUF inference and sequential scheduling.
+* **50-Concurrent-Client Stress Benchmark:** Maintained **637.15–860.21 RPS**, **0 HTTP 500 server errors**, clean `429`/`503` backpressure, and **27/27 (100%) cross-tenant BOLA/IDOR probes blocked**.
+* **563/563 Passing Regression Tests:** Verified via an automated 56-module `pytest` suite spanning brain inference, guardrails, evidence integrity, discovery, REST quotas, and isolated database execution.
+
+---
+
 ## 🛠️ Maintenance, Updates & Future Project Playbook
 
 Whenever you build a new project or update an existing one in `S:\gravity projects`, update this single master file:
-1. **Adding a New Project:** Insert a new row in the [Master Navigation Index](#-master-navigation-index-24-projects) and add a dedicated numbered section following the standard format:
+1. **Adding a New Project:** Insert a new row in the [Master Navigation Index](#-master-navigation-index-26-projects) and add a dedicated numbered section following the standard format:
    * **Actual Folder Name on Disk**
    * **Official Project Name & Category**
    * **GitHub Repository Link**
